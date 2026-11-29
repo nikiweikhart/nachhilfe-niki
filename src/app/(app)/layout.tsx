@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { brauchtNutzer, fuerId } from "@/lib/auth";
+import { brauchtNutzer } from "@/lib/auth";
+import { gewaehlterSchueler } from "@/lib/kontext";
 import { schuelerListe } from "@/lib/db";
 import { THEMEN } from "@/content";
 import { FuerWahl, Navigation } from "@/components/Klein";
@@ -11,8 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const n = await brauchtNutzer();
   const istNiki = n.rolle === "admin";
   const schueler = istNiki ? await schuelerListe() : [];
-  const fuer = istNiki ? await fuerId() : null;
-  const fuerGueltig = schueler.some((s) => s.id === fuer) ? fuer : null;
+  const fuerGueltig = istNiki ? (await gewaehlterSchueler())?.id ?? null : null;
 
   const eintraege = istNiki
     ? [

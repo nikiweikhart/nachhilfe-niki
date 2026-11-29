@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import postgres from "postgres";
 
 // Direkte Postgres-Verbindung (Supabase-Pooler) mit eigener Datenbank-Rolle,
@@ -35,8 +36,11 @@ async function eins(q: Promise<postgres.RowList<postgres.Row[]>>): Promise<Nutze
 }
 
 /* ---------- Nutzer ---------- */
-export const nutzerById = (id: string) =>
-  /^[0-9a-f-]{36}$/i.test(id) ? eins(db()`select ${db().unsafe(N)} from nh_nutzer where id = ${id}`) : Promise.resolve(null);
+export const istUuid = (id: unknown): id is string => typeof id === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+
+/** Pro Anfrage nur einmal aus der Datenbank (Layout, Seite und Aktionen fragen oft denselben Nutzer ab). */
+export const nutzerById = cache((id: string) =>
+  istUuid(id) ? eins(db()`select ${db().unsafe(N)} from nh_nutzer where id = ${id}`) : Promise.resolve(null));
 export const nutzerByName = (name: string) => eins(db()`select ${db().unsafe(N)} from nh_nutzer where name_klein = ${name.trim().toLowerCase()}`);
 export const nutzerByEinladung = (token: string) => eins(db()`select ${db().unsafe(N)} from nh_nutzer where einladung = ${token}`);
 
@@ -44,8 +48,27 @@ export async function adminExistiert(): Promise<boolean> {
   const r = await db()`select 1 from nh_nutzer where rolle = 'admin' limit 1`;
   return r.length > 0;
 }
-export async function schuelerListe(): Promise<Nutzer[]> {
-  return (await db()`select ${db().unsafe(N)} from nh_nutzer where rolle = 'schueler' order by name`) as unknown as Nutzer[];
+export const schuelerListe = cache(async (): Promise<Nutzer[]> =>
+  (await db()`select ${db().unsafe(N)} from nh_nutzer where rolle = 'schueler' order by name`) as unknown as Nutzer[]);
+
+/* ---------- Anmelde-Sperre (nach vielen Fehlversuchen) ---------- */
+export const MAX_VERSUCHE = 5;
+export const SPERRE_MIN = 15;
+/** Ist der Name gerade gesperrt? */
+export async function gesperrt(id: string): Promise<boolean> {
+  const r = await db()`select gesperrt_bis > now() as g from nh_nutzer where id = ${id}`;
+  return !!r[0]?.g;
+}
+/** Fehlversuch zählen; nach MAX_VERSUCHE wird der Name SPERRE_MIN Minuten gesperrt. */
+export async function fehlversuch(id: string) {
+  await db()`
+    update nh_nutzer set
+      fehlversuche = case when fehlversuche + 1 >= ${MAX_VERSUCHE} then 0 else fehlversuche + 1 end,
+      gesperrt_bis = case when fehlversuche + 1 >= ${MAX_VERSUCHE} then now() + make_interval(mins => ${SPERRE_MIN}) else gesperrt_bis end
+    where id = ${id}`;
+}
+export async function versucheZuruecksetzen(id: string) {
+  await db()`update nh_nutzer set fehlversuche = 0, gesperrt_bis = null where id = ${id} and (fehlversuche > 0 or gesperrt_bis is not null)`;
 }
 export async function nutzerAnlegen(d: { name: string; rolle: Rolle; klasse?: string | null; passwort_hash?: string | null; einladung?: string | null }): Promise<Nutzer> {
   const r = await db()`
@@ -65,10 +88,10 @@ export async function schuelerEntfernen(id: string) {
 }
 
 /* ---------- Stand ---------- */
-export async function standVon(nutzerId: string): Promise<Record<string, Status>> {
+export const standVon = cache(async (nutzerId: string): Promise<Record<string, Status>> => {
   const rows = await db()`select aufgabe_id, status from nh_stand where nutzer_id = ${nutzerId}`;
   return Object.fromEntries(rows.map((r) => [r.aufgabe_id as string, r.status as Status]));
-}
+});
 export async function setzeStand(nutzerId: string, aufgabeId: string, status: Status) {
   await db()`
     insert into nh_stand (nutzer_id, aufgabe_id, status) values (${nutzerId}, ${aufgabeId}, ${status})
@@ -81,9 +104,13 @@ export async function pinsVon(nutzerId: string): Promise<string[]> {
   return rows.map((r) => r.aufgabe_id as string);
 }
 export async function pinne(nutzerId: string, ids: string[]) {
-  for (const id of ids) {
-    await db()`insert into nh_pins (nutzer_id, aufgabe_id) values (${nutzerId}, ${id}) on conflict do nothing`;
-  }
+  if (!ids.length) return;
+  // eine Abfrage statt einer pro Aufgabe; Reihenfolge bleibt über erstellt erhalten
+  await db()`
+    insert into nh_pins (nutzer_id, aufgabe_id, erstellt)
+    select ${nutzerId}, a.id, now() + (a.nr * interval '1 millisecond')
+    from unnest(${ids}::text[]) with ordinality as a(id, nr)
+    on conflict do nothing`;
 }
 export async function entpinne(nutzerId: string, aufgabeId: string) {
   await db()`delete from nh_pins where nutzer_id = ${nutzerId} and aufgabe_id = ${aufgabeId}`;

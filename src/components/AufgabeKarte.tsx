@@ -53,8 +53,11 @@ export function AufgabeKarte({
 
   function setze(s: Status) {
     if (!kannSetzen) return;
+    const vorher = st;
     setSt(s);
-    start(() => standSetzen(a.id, s, schuelerId));
+    start(async () => {
+      try { await standSetzen(a.id, s, schuelerId); } catch { setSt(vorher); }
+    });
   }
 
   function pruefen() {
@@ -81,17 +84,17 @@ export function AufgabeKarte({
 
   return (
     <div className="card task" id={`a-${a.id}`}>
-      <div className="row between">
-        <div className="row" style={{ gap: 6 }}>
+      <div className="row between" style={{ flexWrap: "nowrap", alignItems: "flex-start" }}>
+        <div className="row" style={{ gap: 6, flexWrap: "wrap", minWidth: 0 }}>
           {onAuswahl && (
             <button className={`sel-tick ${auswahl ? "on" : ""}`} onClick={onAuswahl} aria-pressed={!!auswahl} aria-label="Aufgabe auswählen">
-              {auswahl ? "✓" : ""}
+              {auswahl ? "✓ Ausgewählt" : "Auswählen"}
             </button>
           )}
           <span className="tag">{a.typ}</span>
           <span className="tag">{a.quelle}</span>
         </div>
-        <span className={`pill p-${st}`}>{LABEL[st]}</span>
+        <span className={`pill p-${st}`} style={{ flex: "none" }}>{LABEL[st]}</span>
       </div>
 
       {a.art === "original" ? (

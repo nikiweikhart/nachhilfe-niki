@@ -1,5 +1,6 @@
 import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
@@ -24,9 +25,21 @@ export function neuesToken(): string {
 export async function hashPasswort(pw: string) {
   return bcrypt.hash(pw, 11);
 }
+// Vergleichs-Hash für unbekannte Namen: so dauert die Antwort gleich lang und verrät nicht, ob es den Namen gibt.
+let dummy: Promise<string> | null = null;
 export async function pruefePasswort(pw: string, hash: string | null) {
-  if (!hash) return false;
+  if (!hash) {
+    dummy ??= bcrypt.hash("kein-konto", 11);
+    await bcrypt.compare(pw, await dummy);
+    return false;
+  }
   return bcrypt.compare(pw, hash);
+}
+/** Vergleich, der nicht über die Laufzeit verrät, wie viele Zeichen stimmen. */
+export function gleich(a: string, b: string): boolean {
+  const x = createHmac("sha256", "vergleich").update(a).digest();
+  const y = createHmac("sha256", "vergleich").update(b).digest();
+  return timingSafeEqual(x, y);
 }
 
 export async function anmelden(n: Nutzer) {
@@ -46,7 +59,8 @@ export async function abmelden() {
   c.delete(FUER);
 }
 
-export async function aktuellerNutzer(): Promise<Nutzer | null> {
+/** Pro Anfrage nur einmal prüfen (Layout und Seite brauchen es beide). */
+export const aktuellerNutzer = cache(async (): Promise<Nutzer | null> => {
   const raw = (await cookies()).get(COOKIE)?.value;
   if (!raw) return null;
   const teile = raw.split(".");
@@ -60,7 +74,7 @@ export async function aktuellerNutzer(): Promise<Nutzer | null> {
   const n = await nutzerById(id);
   if (!n || String(n.sitzung_version) !== ver) return null;
   return n;
-}
+});
 
 export async function brauchtNutzer(): Promise<Nutzer> {
   const n = await aktuellerNutzer();

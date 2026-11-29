@@ -11,6 +11,8 @@ create table if not exists nh_nutzer (
   passwort_hash text,
   einladung text unique,           -- Token für Einladungs-/Reset-Link, null wenn eingelöst
   sitzung_version int not null default 1, -- erhöhen = alle Sitzungen abmelden
+  fehlversuche int not null default 0,    -- falsche Passwörter seit der letzten Sperre
+  gesperrt_bis timestamptz,               -- Anmelde-Sperre nach vielen Fehlversuchen
   erstellt timestamptz not null default now()
 );
 

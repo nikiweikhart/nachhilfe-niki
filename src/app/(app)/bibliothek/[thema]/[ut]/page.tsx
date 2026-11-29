@@ -70,7 +70,7 @@ export default async function UnterthemaSeite({
         istNiki={istNiki}
         schueler={istNiki && schueler ? { id: schueler.id, name: schueler.name } : null}
       />
-      {istNiki && <p className="note">Aufgaben links oben antippen zum Auswählen, dann unten schicken oder als Arbeitsblatt drucken.</p>}
+      {istNiki && <p className="note">Bei Aufgaben auf „Auswählen“ tippen, dann unten schicken oder als Arbeitsblatt drucken.</p>}
     </>
   );
 }

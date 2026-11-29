@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/inhalt.test.ts",
+    "test:e2e": "next build && vitest run tests/e2e.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -26,7 +29,9 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "^15.5.29",
-    "typescript": "^5"
+    "playwright": "^1.63.0",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   },
   "overrides": {
     "postcss": "8.5.32"
