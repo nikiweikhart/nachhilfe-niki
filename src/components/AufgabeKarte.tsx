@@ -53,8 +53,11 @@ export function AufgabeKarte({
 
   function setze(s: Status) {
     if (!kannSetzen) return;
+    const vorher = st;
     setSt(s);
-    start(() => standSetzen(a.id, s, schuelerId));
+    start(async () => {
+      try { await standSetzen(a.id, s, schuelerId); } catch { setSt(vorher); }
+    });
   }
 
   function pruefen() {

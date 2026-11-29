@@ -30,9 +30,13 @@ export function AufgabenListe({
     if (!schueler) return;
     const n = auswahl.length;
     start(async () => {
-      await schicken(schueler.id, auswahl);
-      setAuswahl([]);
-      setMeldung(`${n} ${n === 1 ? "Aufgabe" : "Aufgaben"} an ${schueler.name} geschickt`);
+      try {
+        await schicken(schueler.id, auswahl);
+        setAuswahl([]);
+        setMeldung(`${n} ${n === 1 ? "Aufgabe" : "Aufgaben"} an ${schueler.name} geschickt`);
+      } catch {
+        setMeldung("Hat nicht geklappt. Prüf das Internet und versuch es nochmal.");
+      }
       setTimeout(() => setMeldung(null), 2500);
     });
   }

@@ -12,7 +12,7 @@ const PRO_SEITE = 3;
 export default async function Blatt({ searchParams }: { searchParams: Promise<{ ids?: string }> }) {
   await brauchtAdmin();
   const { ids = "" } = await searchParams;
-  const aufgaben = ids.split(",").map((id) => aufgabe(id)).filter((a): a is Aufgabe => !!a);
+  const aufgaben = [...new Set(ids.split(","))].slice(0, 100).map((id) => aufgabe(id)).filter((a): a is Aufgabe => !!a);
   if (!aufgaben.length) return <div className="login"><h1>Keine Aufgaben gewählt</h1><Link href="/niki">Zurück</Link></div>;
 
   const t = themaVonAufgabe(aufgaben[0].id)!;
@@ -52,7 +52,7 @@ export default async function Blatt({ searchParams }: { searchParams: Promise<{ 
           ))
         ) : (
         <section className="seite" key={si}>
-          <div className="kopf"><span>Mathe-Nachhilfe · {t.stufe}</span><span>Name: ________________</span></div>
+          <div className="kopf"><span>Mathe-Nachhilfe · {t.stufe}</span></div>
           {si === 0 && <div className="titel">{titel}</div>}
           {seite.map((a) => {
             nr++;

@@ -86,7 +86,7 @@ export function Leitfaden({ phasen, haken, schuelerId, utId }: { phasen: { phase
 
 export function NotizFeld({ id, text }: { id: string; text: string }) {
   const [wert, setWert] = useState(text);
-  const [gespeichert, setGespeichert] = useState(true);
+  const [zustand, setZustand] = useState<"ok" | "laeuft" | "fehler">("ok");
   const t = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (t.current) clearTimeout(t.current); }, []);
   return (
@@ -98,13 +98,15 @@ export function NotizFeld({ id, text }: { id: string; text: string }) {
         placeholder="Was habt ihr gemacht, wo hakt es, was kommt bei der Schularbeit?"
         onChange={(e) => {
           setWert(e.target.value);
-          setGespeichert(false);
+          setZustand("laeuft");
           if (t.current) clearTimeout(t.current);
           const v = e.target.value;
-          t.current = setTimeout(async () => { await notizSpeichern(id, v); setGespeichert(true); }, 700);
+          t.current = setTimeout(() => {
+            notizSpeichern(id, v).then(() => setZustand("ok"), () => setZustand("fehler"));
+          }, 700);
         }}
       />
-      <p className="note">{gespeichert ? "Gespeichert" : "Speichert …"}</p>
+      <p className="note" role="status">{zustand === "ok" ? "Gespeichert" : zustand === "laeuft" ? "Speichert …" : "Nicht gespeichert. Prüf das Internet und tipp nochmal etwas."}</p>
     </>
   );
 }
