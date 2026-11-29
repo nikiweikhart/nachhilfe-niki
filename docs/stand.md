@@ -50,3 +50,6 @@
 1. Niki richtet sein Konto ein und prüft ein Stundenblatt live.
 2. Einzelne Pool-Aufgaben (151 mit Lösungen) als Original einbinden.
 3. Buchaufgaben, sobald Niki sie schickt.
+
+## 2026-11-29: Zusatzübungen Rechenregeln (online)
+- 12 Aufgaben Integrationsregeln (`int-7-01` bis `int-7-12`: Regel erkennen, sin/cos, a^x, 1/x, f(kx), Fehler finden, Umformen, Umschreiben, Parameter, Punkt, Typ-1-Stil) und 5 zu Regeln des bestimmten Integrals (`int-2-01` bis `int-2-05`), alle mit Autokontrolle. Für Stunde 2 mit Hana, wenn nach den Ausdruckblättern Zeit bleibt.
