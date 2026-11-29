@@ -40,8 +40,13 @@
 ## Geplant: Bereich „Schule“ für Hana
 - Niki schickt Fotos/Scans aus Hanas Schulmappe (Aufgaben ihrer Lehrerin, Ziel Schularbeit, nicht Matura). Eigenes Thema getrennt von „Integralrechnung“ (Matura), z. B. `src/content/schule-hana.ts`, Aufgaben als Original (Bild), nur für Hana + Niki sichtbar. Wird angelegt, sobald die ersten Fotos da sind.
 
+## 2026-11-29: Überarbeitung (Sicherheit, Tempo, Tests, Bedienung)
+- **Sicherheit:** Anmelde-Sperre (5 falsche Passwörter → 15 Min. gesperrt; Spalten `fehlversuche`, `gesperrt_bis` in `nh_nutzer`, Migration `supabase/2026-11-29-anmelde-sperre.sql`, in Supabase schon eingespielt). Unbekannte Namen dauern gleich lang (verrät nicht, ob es den Namen gibt). Einrichtungs-Code zeitsicher verglichen. Alle Serveraktionen prüfen ihre Eingaben (IDs, Zahlen, Texte). Lösungsbild-Sperre unabhängig von Groß/Klein. Zusätzliche Header (HSTS, Permissions-Policy, CSP frame-ancestors). Supabase-Advisors: keine Funde zu `nh_`-Tabellen.
+- **Tempo:** Anmeldung/Nutzer/Stand pro Anfrage nur einmal aus der Datenbank (React `cache`), Formeln je Aufgabe nur einmal gesetzt, Aufgaben-Nachschlagen per Map, Schicken in einer Abfrage statt einer pro Aufgabe, Bilder 7 Tage im Browser-Cache.
+- **Bedienung:** Ist oben kein Schüler gewählt, gilt automatisch der erste (bei nur Hana nie wählen). Auswahlknopf heißt „Auswählen“ statt leerem Kreis. Kartenkopf am Handy aufgeräumt. Arbeitsblatt ohne „Name:“-Feld. Fehlermeldung, wenn Notiz/Schicken/Abhaken nicht gespeichert wurde (Abhaken springt dann zurück).
+- **Tests:** `npm test` (Inhalte: IDs, Bilder vorhanden, Lösungsbilder richtig benannt, Formeln fehlerfrei, Ankreuz-Lösungen gültig) und `npm run test:e2e` (echter Browser + Postgres, braucht `TEST_DATABASE_URL`, leert die DB!). GitHub-Prüfung `.github/workflows/tests.yml` läuft bei jedem PR. Lint jetzt `eslint .` (`next lint` ist veraltet).
+
 ## Offen (nächste Schritte)
 1. Niki richtet sein Konto ein und prüft ein Stundenblatt live.
 2. Einzelne Pool-Aufgaben (151 mit Lösungen) als Original einbinden.
 3. Buchaufgaben, sobald Niki sie schickt.
-4. Optional: Anmelde-Sperre nach vielen Fehlversuchen (derzeit nur 0,6 s Verzögerung).
