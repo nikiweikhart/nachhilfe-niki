@@ -2,7 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { brauchtAdmin, fuerId } from "@/lib/auth";
-import { notizVon, nutzerById, pinsVon, standVon } from "@/lib/db";
+import { freigabenVon, notizVon, nutzerById, pinsVon, standVon } from "@/lib/db";
+import { stundenVon } from "@/content/stunden";
 import { THEMEN, aufgabe } from "@/content";
 import { LABEL } from "@/lib/fortschritt";
 import { UnterthemaListe } from "@/components/UnterthemaListe";
@@ -15,7 +16,8 @@ export default async function SchuelerDetail({ params }: { params: Promise<{ id:
   const { id } = await params;
   const s = await nutzerById(id);
   if (!s || s.rolle !== "schueler") notFound();
-  const [stand, pins, notiz, fuer] = await Promise.all([standVon(id), pinsVon(id), notizVon(id), fuerId()]);
+  const [stand, pins, notiz, fuer, fg] = await Promise.all([standVon(id), pinsVon(id), notizVon(id), fuerId(), freigabenVon(id)]);
+  const stunden = stundenVon(s.name);
   const h = await headers();
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
   const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
@@ -35,6 +37,25 @@ export default async function SchuelerDetail({ params }: { params: Promise<{ id:
           <h2>Einladungslink</h2>
           <p className="sub">Schick {s.name} diesen Link, zum Beispiel per WhatsApp. Beim Öffnen legt {s.name} das Passwort fest. Danach gilt der Link nicht mehr.</p>
           <Kopieren text={link} />
+        </div>
+      )}
+
+      {stunden.length > 0 && (
+        <div className="card">
+          <h2>Stunden</h2>
+          <p className="sub">Deine Blätter zum Zeigen statt Ausdrucken. Antippen öffnet die Stunde, dort schaltest du sie auch frei.</p>
+          <div className="list" style={{ marginTop: 6 }}>
+            {[...stunden].reverse().map((st) => {
+              const f = fg[st.id];
+              return (
+                <Link className="item" key={st.id} href={`/stunde/${st.id}`}>
+                  <span className="grow"><span><span className="t">Stunde {st.nr}</span><span className="d">{st.datum ? ` · ${st.datum}` : ""} · {st.titel}</span></span></span>
+                  <span className={`pill ${f ? "p-gemacht" : "p-offen"}`}>{f ? (f.loesungen ? "mit Lösungen" : "freigeschaltet") : "nur du"}</span>
+                  <span className="note">›</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       )}
 

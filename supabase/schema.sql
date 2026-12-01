@@ -45,8 +45,18 @@ create table if not exists nh_leitfaden_haken (
   primary key (nutzer_id, unterthema_id, punkt)
 );
 
+-- Stunden-Ansicht: freigeschaltete Stunden pro Schüler
+create table if not exists nh_freigaben (
+  nutzer_id uuid not null references nh_nutzer(id) on delete cascade,
+  stunde_id text not null,
+  loesungen boolean not null default false,
+  erstellt timestamptz not null default now(),
+  primary key (nutzer_id, stunde_id)
+);
+
 alter table nh_nutzer enable row level security;
 alter table nh_stand enable row level security;
 alter table nh_pins enable row level security;
 alter table nh_notizen enable row level security;
 alter table nh_leitfaden_haken enable row level security;
+alter table nh_freigaben enable row level security;

@@ -139,3 +139,17 @@ export async function setzeHaken(nutzerId: string, utId: string, punkt: number, 
 export async function loescheHaken(nutzerId: string, utId: string) {
   await db()`delete from nh_leitfaden_haken where nutzer_id = ${nutzerId} and unterthema_id = ${utId}`;
 }
+
+/* ---------- Stunden-Freigaben ---------- */
+export type Freigabe = { stunde_id: string; loesungen: boolean };
+export const freigabenVon = cache(async (nutzerId: string): Promise<Record<string, Freigabe>> => {
+  const rows = (await db()`select stunde_id, loesungen from nh_freigaben where nutzer_id = ${nutzerId}`) as unknown as Freigabe[];
+  return Object.fromEntries(rows.map((r) => [r.stunde_id, r]));
+});
+/** stufe: 0 = gesperrt, 1 = Aufgaben, 2 = Aufgaben + Lösungen */
+export async function setzeFreigabe(nutzerId: string, stundeId: string, stufe: 0 | 1 | 2) {
+  if (stufe === 0) await db()`delete from nh_freigaben where nutzer_id = ${nutzerId} and stunde_id = ${stundeId}`;
+  else await db()`
+    insert into nh_freigaben (nutzer_id, stunde_id, loesungen) values (${nutzerId}, ${stundeId}, ${stufe === 2})
+    on conflict (nutzer_id, stunde_id) do update set loesungen = excluded.loesungen`;
+}

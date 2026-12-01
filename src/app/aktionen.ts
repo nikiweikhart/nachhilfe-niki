@@ -2,7 +2,8 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { nutzerAnlegen, nutzerZugang, schuelerEntfernen, nutzerById, nutzerByName, nutzerByEinladung, adminExistiert, setzeStand, pinne, entpinne, setzeNotiz, setzeHaken, loescheHaken, gesperrt, fehlversuch, versucheZuruecksetzen, istUuid, STATUS, type Status } from "@/lib/db";
+import { nutzerAnlegen, nutzerZugang, schuelerEntfernen, nutzerById, nutzerByName, nutzerByEinladung, adminExistiert, setzeStand, pinne, entpinne, setzeNotiz, setzeHaken, loescheHaken, gesperrt, fehlversuch, versucheZuruecksetzen, istUuid, STATUS, type Status, setzeFreigabe } from "@/lib/db";
+import { stunde } from "@/content/stunden";
 import { anmelden, abmelden, aktuellerNutzer, brauchtAdmin, hashPasswort, pruefePasswort, neuesToken, setzeFuer, gleich } from "@/lib/auth";
 import { aufgabe, unterthemaById } from "@/content";
 
@@ -156,5 +157,13 @@ export async function hakenLoeschen(schuelerId: string, utId: string) {
   await brauchtAdmin();
   if (!hakenOk(schuelerId, utId)) return;
   await loescheHaken(schuelerId, utId);
+  revalidatePath("/", "layout");
+}
+
+/* ---------- Stunden freischalten ---------- */
+export async function freigabeSetzen(schuelerId: string, stundeId: string, stufe: number) {
+  await brauchtAdmin();
+  if (!istUuid(schuelerId) || !stunde(stundeId) || ![0, 1, 2].includes(stufe)) return;
+  await setzeFreigabe(schuelerId, stundeId, stufe as 0 | 1 | 2);
   revalidatePath("/", "layout");
 }

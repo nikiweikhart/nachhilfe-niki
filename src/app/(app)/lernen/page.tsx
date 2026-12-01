@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { brauchtNutzer } from "@/lib/auth";
-import { pinsVon, standVon } from "@/lib/db";
+import { freigabenVon, pinsVon, standVon } from "@/lib/db";
+import { stundenVon } from "@/content/stunden";
 import { THEMEN, aufgabe } from "@/content";
 import { karte } from "@/lib/karten";
 import { AufgabenListe } from "@/components/AufgabenListe";
@@ -10,7 +11,8 @@ import { UnterthemaListe } from "@/components/UnterthemaListe";
 export default async function Lernen() {
   const ich = await brauchtNutzer();
   if (ich.rolle === "admin") redirect("/niki");
-  const [stand, pins] = await Promise.all([standVon(ich.id), pinsVon(ich.id)]);
+  const [stand, pins, fg] = await Promise.all([standVon(ich.id), pinsVon(ich.id), freigabenVon(ich.id)]);
+  const stunden = stundenVon(ich.name).filter((s) => fg[s.id]).reverse();
   const karten = pins.map((id) => aufgabe(id)).filter((a) => !!a).map((a) => karte(a!, false));
   const offen = pins.filter((id) => (stand[id] ?? "offen") !== "sitzt").length;
 
@@ -27,6 +29,20 @@ export default async function Lernen() {
         </div>
         {!karten.length && <p className="sub">Gerade nichts. Niki schickt dir hier Aufgaben, wenn ihr was ausmacht.</p>}
       </div>
+      {stunden.length > 0 && (
+        <div className="card">
+          <h2>Unsere Stunden</h2>
+          <div className="list" style={{ marginTop: 6 }}>
+            {stunden.map((st) => (
+              <Link className="item" key={st.id} href={`/stunde/${st.id}`}>
+                <span className="grow"><span><span className="t">Stunde {st.nr}</span><span className="d">{st.datum ? ` · ${st.datum}` : ""} · {st.titel}</span></span></span>
+                {fg[st.id].loesungen && <span className="pill p-gemacht">mit Lösungen</span>}
+                <span className="note">›</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
       {karten.length > 0 && <AufgabenListe gruppen={[{ titel: "Angepinnt", karten }]} stand={stand} istNiki={false} />}
       {THEMEN.map((t) => (
         <div className="card" key={t.id}>
