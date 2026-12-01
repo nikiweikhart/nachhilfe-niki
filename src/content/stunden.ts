@@ -37,6 +37,12 @@ export const STUNDEN: Stunde[] = [
     loesungen: loesungen("hana-3", 1, 12),
     start: { seite: 1, hinweis: "Zuerst GeoGebra-Spickblatt, dann Mappe ab Aufgabe 14 (nächste Seite), danach Matura" },
   },
+  {
+    id: "hana-8", schueler: "hana", nr: 8,
+    titel: "Volumen (Drehkörper, Querschnitte) und Substitution",
+    // nach dem Matura-Mix (Fahrplan Stunde 7). Lösungen ohne Nikis Erklärseiten (nur im Chat).
+    seiten: seiten("hana-8", 1, 5), loesungen: loesungen("hana-8", 1, 5),
+  },
 ];
 
 const STUNDE = new Map(STUNDEN.map((s) => [s.id, s]));

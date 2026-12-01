@@ -63,3 +63,4 @@
 - Ablauf künftig: nach jeder Stunde mit Niki nachbesprechen, nächste Stunde anpassen und hier als neue Stunde eintragen.
 - Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
+- 2026-12-01: Hana Stunde 8 „Volumen und Substitution“ eingetragen (nach Matura-Mix/Fahrplan-Stunde 7), gesperrt. Stunden 4–7 folgen nach Nachbesprechungen.
