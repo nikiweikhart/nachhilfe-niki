@@ -59,7 +59,7 @@
 - Inhalte in `src/content/stunden.ts` (pro Stunde: Schüler, Nr, Datum, Titel, Seiten, Lösungen, optional Startseite + Hinweis). Bilder `private/stunden/<ordner>/seite-NN.jpg` / `loesung-NN.jpg` (pdftoppm 110 dpi, JPEG q72, aus den PDFs in den Project Files).
 - Seite `/stunde/<id>`: Blätter Seite für Seite, Umschalter Aufgaben/Lösungen, Vollbild, Pfeiltasten, Tippen links/rechts, Taste L. Niki sieht immer alles.
 - Freischalten pro Schüler: Gesperrt / Aufgaben / Mit Lösungen. Tabelle `nh_freigaben` (Migration `supabase/2026-12-01-stunden.sql`, in Supabase eingespielt). Bild-Route lässt Schüler nur Bilder freigeschalteter Stunden laden.
-- Eingetragen: Hana Stunde 1 (26.11.), Stunde 2 (30.11.), Stunde 3 (03.12.: Stunde-2-Seiten ab Aufgabe 13 + Lösungen; Flächeninhalt-Matura kommt aus dem Thread „Hanas Donnerstagsstunde vorbereiten“ dazu).
+- Eingetragen: Hana Stunde 1 (26.11.), Stunde 2 (30.11.), Stunde 3 (03.12.: GeoGebra-Spickblatt S. 1, Stunde-2-Mappe ab A14, 6 Matura Flächeninhalt; Lösungen = Mappe 14–22 + Matura-Originallösungen; Leitfaden nur für Niki im Chat).
 - Ablauf künftig: nach jeder Stunde mit Niki nachbesprechen, nächste Stunde anpassen und hier als neue Stunde eintragen.
 - Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.

@@ -30,9 +30,12 @@ export const STUNDEN: Stunde[] = [
   },
   {
     id: "hana-3", schueler: "hana", nr: 3, datum: "03.12.",
-    titel: "Weiter ab Aufgabe 13, dann Flächeninhalt (Matura)",
-    seiten: seiten("hana-2", 9, 14), loesungen: loesungen("hana-2", 16, 35),
-    start: { seite: 1, hinweis: "Weiter bei Aufgabe 13" },
+    titel: "GeoGebra, Mappe ab Aufgabe 14, Matura Flächeninhalt",
+    // GeoGebra-Spickblatt, Stunde-2-Mappe (Aufgaben 13–22), 6 Matura-Aufgaben Flächeninhalt (1_525, 1_380, 1_751, 1_703, 1_1285, Bonus 1_1309)
+    seiten: [...seiten("hana-3", 1, 1), ...seiten("hana-2", 9, 12), ...seiten("hana-3", 2, 7)],
+    // Lösungen Mappe 14–22, dann Original-Lösungen der Matura-Aufgaben (Leitfaden nur im Chat für Niki)
+    loesungen: loesungen("hana-3", 1, 12),
+    start: { seite: 1, hinweis: "Zuerst GeoGebra-Spickblatt, dann Mappe ab Aufgabe 14 (nächste Seite), danach Matura" },
   },
 ];
 
