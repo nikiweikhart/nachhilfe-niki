@@ -114,3 +114,20 @@ describe("Fortschritt", () => {
     expect(lampe(u, fortschritt(t, u, { ...alle, [ids[0]]: "nochmal" }))).toBe("var(--warn)");
   });
 });
+
+describe("Stunden", () => {
+  it("IDs eindeutig, Bilder vorhanden, Lösungen heißen loesung…, Start im Rahmen", async () => {
+    const { STUNDEN } = await import("@/content/stunden");
+    expect(new Set(STUNDEN.map((s) => s.id)).size).toBe(STUNDEN.length);
+    for (const s of STUNDEN) {
+      expect(s.seiten.length, s.id).toBeGreaterThan(0);
+      for (const b of [...s.seiten, ...s.loesungen]) {
+        expect(b.startsWith("stunden/"), b).toBe(true);
+        expect(existsSync(path.join("private", b)), b).toBe(true);
+      }
+      for (const b of s.seiten) expect(path.basename(b).startsWith("loesung"), b).toBe(false);
+      for (const b of s.loesungen) expect(path.basename(b).startsWith("loesung"), b).toBe(true);
+      if (s.start) expect(s.start.seite >= 1 && s.start.seite <= s.seiten.length, s.id).toBe(true);
+    }
+  });
+});

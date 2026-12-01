@@ -24,7 +24,7 @@ let appUrl = "";
 
 async function datenbankNeu() {
   const sql = postgres(URL_DB!, { onnotice: () => {} });
-  await sql.unsafe(`drop table if exists nh_leitfaden_haken, nh_notizen, nh_pins, nh_stand, nh_nutzer cascade`);
+  await sql.unsafe(`drop table if exists nh_freigaben, nh_leitfaden_haken, nh_notizen, nh_pins, nh_stand, nh_nutzer cascade`);
   await sql.unsafe(`do $$ begin if exists (select from pg_roles where rolname = 'nachhilfe_app') then
     execute 'revoke all on schema public from nachhilfe_app'; execute 'drop role nachhilfe_app'; end if; end $$`);
   await sql.unsafe(readFileSync("supabase/schema.sql", "utf8"));
@@ -157,6 +157,38 @@ describe.skipIf(!URL_DB)("Ende-zu-Ende", () => {
     await niki.goto(`${BASIS}/blatt?ids=${id}`);
     await niki.getByRole("button", { name: /Drucken/ }).waitFor();
     expect(await niki.content()).not.toContain("Name:");
+  });
+
+  it("Stunden: gesperrt unsichtbar, freigeschaltet ohne Lösungen, dann mit Lösungen", async () => {
+    const seite = "stunden/hana-2/seite-01.jpg", loes = "stunden/hana-2/loesung-01.jpg";
+    // gesperrt: Hana sieht nichts
+    expect((await hana.request.get(`${BASIS}/datei/${seite}`)).status()).toBe(404);
+    expect((await hana.goto(`${BASIS}/stunde/hana-2`))!.status()).toBe(404);
+    // Niki öffnet die Stunde über Hanas Seite und schaltet die Aufgaben frei
+    await niki.goto(`${BASIS}/niki/schueler`);
+    await niki.getByRole("link", { name: /Hana/ }).click();
+    await niki.getByRole("link", { name: /Stunde 2/ }).click();
+    await niki.waitForURL(/\/stunde\/hana-2$/);
+    await niki.getByText("Seite 1 von 14").waitFor();
+    await niki.getByRole("button", { name: "Weiter ›" }).click();
+    await niki.getByText("Seite 2 von 14").waitFor();
+    await niki.getByRole("tab", { name: "Lösungen" }).click();
+    await niki.getByText("Seite 1 von 35").waitFor();
+    await niki.getByRole("button", { name: "Aufgaben", exact: true }).last().click();
+    await niki.waitForTimeout(800);
+    expect((await hana.request.get(`${BASIS}/datei/${seite}`)).status()).toBe(200);
+    expect((await hana.request.get(`${BASIS}/datei/${loes}`)).status()).toBe(404);
+    expect((await hana.request.get(`${BASIS}/datei/stunden/hana-1/seite-01.jpg`)).status()).toBe(404);
+    await hana.goto(`${BASIS}/lernen`);
+    await hana.getByRole("link", { name: /Stunde 2/ }).click();
+    await hana.getByText("Seite 1 von 14").waitFor();
+    expect(await hana.getByRole("tab", { name: "Lösungen" }).count()).toBe(0);
+    // mit Lösungen
+    await niki.getByRole("button", { name: "Mit Lösungen" }).click();
+    await niki.waitForTimeout(800);
+    expect((await hana.request.get(`${BASIS}/datei/${loes}`)).status()).toBe(200);
+    await hana.reload();
+    await hana.getByRole("tab", { name: "Lösungen" }).waitFor();
   });
 
   it("nach 5 falschen Passwörtern ist die Anmeldung kurz gesperrt", async () => {

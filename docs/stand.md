@@ -53,3 +53,13 @@
 
 ## 2026-11-29: Zusatzübungen Rechenregeln (online)
 - 12 Aufgaben Integrationsregeln (`int-7-01` bis `int-7-12`: Regel erkennen, sin/cos, a^x, 1/x, f(kx), Fehler finden, Umformen, Umschreiben, Parameter, Punkt, Typ-1-Stil) und 5 zu Regeln des bestimmten Integrals (`int-2-01` bis `int-2-05`), alle mit Autokontrolle. Für Stunde 2 mit Hana, wenn nach den Ausdruckblättern Zeit bleibt.
+
+## 2026-12-01: Stunden-Ansicht (Entscheidung vom 26.11. aufgehoben)
+- Niki will seine Stundenblätter jetzt doch in der App: zeigen/projizieren statt ausdrucken. Schüler rechnet ins Heft, keine Eingabe in der App.
+- Inhalte in `src/content/stunden.ts` (pro Stunde: Schüler, Nr, Datum, Titel, Seiten, Lösungen, optional Startseite + Hinweis). Bilder `private/stunden/<ordner>/seite-NN.jpg` / `loesung-NN.jpg` (pdftoppm 110 dpi, JPEG q72, aus den PDFs in den Project Files).
+- Seite `/stunde/<id>`: Blätter Seite für Seite, Umschalter Aufgaben/Lösungen, Vollbild, Pfeiltasten, Tippen links/rechts, Taste L. Niki sieht immer alles.
+- Freischalten pro Schüler: Gesperrt / Aufgaben / Mit Lösungen. Tabelle `nh_freigaben` (Migration `supabase/2026-12-01-stunden.sql`, in Supabase eingespielt). Bild-Route lässt Schüler nur Bilder freigeschalteter Stunden laden.
+- Eingetragen: Hana Stunde 1 (26.11.), Stunde 2 (30.11.), Stunde 3 (03.12.: Stunde-2-Seiten ab Aufgabe 13 + Lösungen; Flächeninhalt-Matura kommt aus dem Thread „Hanas Donnerstagsstunde vorbereiten“ dazu).
+- Ablauf künftig: nach jeder Stunde mit Niki nachbesprechen, nächste Stunde anpassen und hier als neue Stunde eintragen.
+- Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
+- Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
