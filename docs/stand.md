@@ -62,5 +62,6 @@
 - Eingetragen: Hana Stunde 1 (26.11.), Stunde 2 (30.11.), Stunde 3 (03.12.: GeoGebra-Spickblatt S. 1, Stunde-2-Mappe ab A14, 6 Matura Flächeninhalt; Lösungen = Mappe 14–22 + Matura-Originallösungen; Leitfaden nur für Niki im Chat).
 - Ablauf künftig: nach jeder Stunde mit Niki nachbesprechen, nächste Stunde anpassen und hier als neue Stunde eintragen.
 - Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
+- 2026-12-08: Schülerin „Mirjeta“ (3a, zweite der Gruppe) direkt in `nh_nutzer` angelegt wie Neda (Klasse 3a, Einladungslink an Niki). Noch keine 3a-Stunden im Tool, Niki bringt die Blätter auf Papier. Erste 3a-Stunde Mi 09.12. (02.12. fiel aus).
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
 - 2026-12-01: Hana Stunde 8 „Volumen und Substitution“ eingetragen (nach Matura-Mix/Fahrplan-Stunde 7), gesperrt. Stunden 4–7 folgen nach Nachbesprechungen.
