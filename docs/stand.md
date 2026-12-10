@@ -64,3 +64,9 @@
 - Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
 - 2026-12-01: Hana Stunde 8 „Volumen und Substitution“ eingetragen (nach Matura-Mix/Fahrplan-Stunde 7), gesperrt. Stunden 4–7 folgen nach Nachbesprechungen.
+
+## 2026-12-10: 3a eigenes Thema, Stunden für Gruppen
+- Fehler behoben: Neda und Mirjeta (3a) sahen Hanas Integral-Stoff. Themen haben jetzt `klassen` (Schulstufe); Schüler sehen nur Themen ihrer Stufe (aus `klasse`, z. B. „3a“ → 3, „8. Klasse“ → 8; ohne Zahl alle). Gilt für „Für dich“, Bibliothek (fremdes Thema → 404), Schülerseite und Übersicht bei Niki, Bibliothek-Link folgt dem gewählten Schüler.
+- Neues Thema `unterstufe-3` „Brüche und Flächen“ (`src/content/unterstufe3.ts`), 10 Kapitel nach den Stundenblättern der Professorin: Dezimalzahl/Bruch, Vorzeichen, Plus/Minus (gemischte Zahlen, kgV mit Primfaktoren), Mal/Durch, Doppelbrüche, Vorrangregeln, Vierecke, Flächenformeln/Umformen, Sachaufgaben mit Prozent, Vielecke. 35 Aufgaben, neue Stufe „Schularbeit-Niveau“.
+- Stunden können mehreren Schülern gehören (`schueler: string[]`), Freischalten pro Schüler auf der Stundenseite.
+- Eingetragen: 3a Stunde 2 (16.12.: Merkblatt Bruchrechnen + Arbeitsblatt Dezimalzahl/Brüche, 8 Blöcke) und Stunde 3 (Figuren und Flächen, ohne Datum). Beide gesperrt. PDFs in den Project Files `nachhilfe-3a/s3-*`, `s4-*`, Quellen im Second Brain `Claude outputs/nachhilfe/3a-s3-dezimal-brueche/`, `3a-s4-figuren/` (Generator mit `BLATT_STIL=schlicht`).

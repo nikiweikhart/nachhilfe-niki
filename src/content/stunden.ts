@@ -43,6 +43,17 @@ export const STUNDEN: Stunde[] = [
     // nach dem Matura-Mix (Fahrplan Stunde 7). Lösungen ohne Nikis Erklärseiten (nur im Chat).
     seiten: seiten("hana-8", 1, 5), loesungen: loesungen("hana-8", 1, 5),
   },
+  {
+    id: "3a-2", schueler: ["neda", "mirjeta"], nr: 2, datum: "16.12.",
+    titel: "Dezimalzahl und Bruch, Bruchrechnen Schritt für Schritt",
+    // Merkblatt (Seiten 1–2), dann Arbeitsblatt in 8 Blöcken. Lösungen = Arbeitsblatt.
+    seiten: seiten("3a-2", 1, 8), loesungen: loesungen("3a-2", 1, 8),
+  },
+  {
+    id: "3a-3", schueler: ["neda", "mirjeta"], nr: 3,
+    titel: "Figuren und Flächen (Training Schularbeit)",
+    seiten: seiten("3a-3", 1, 4), loesungen: loesungen("3a-3", 1, 3),
+  },
 ];
 
 const STUNDE = new Map(STUNDEN.map((s) => [s.id, s]));
