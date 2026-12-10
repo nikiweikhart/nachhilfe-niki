@@ -71,3 +71,7 @@
 - Neues Thema `unterstufe-3` „Brüche und Flächen“ (`src/content/unterstufe3.ts`), 10 Kapitel nach den Stundenblättern der Professorin: Dezimalzahl/Bruch, Vorzeichen, Plus/Minus (gemischte Zahlen, kgV mit Primfaktoren), Mal/Durch, Doppelbrüche, Vorrangregeln, Vierecke, Flächenformeln/Umformen, Sachaufgaben mit Prozent, Vielecke. 35 Aufgaben, neue Stufe „Schularbeit-Niveau“.
 - Stunden können mehreren Schülern gehören (`schueler: string[]`), Freischalten pro Schüler auf der Stundenseite.
 - Eingetragen: 3a Stunde 2 (16.12.: Merkblatt Bruchrechnen + Arbeitsblatt Dezimalzahl/Brüche, 8 Blöcke) und Stunde 3 (Figuren und Flächen, ohne Datum). Beide gesperrt. PDFs in den Project Files `nachhilfe-3a/s3-*`, `s4-*`, Quellen im Second Brain `Claude outputs/nachhilfe/3a-s3-dezimal-brueche/`, `3a-s4-figuren/` (Generator mit `BLATT_STIL=schlicht`).
+
+## 2026-12-10: „So geht's“ für die 3a
+- Wunsch Niki: Erklärungen ganz einfach, Schritt für Schritt, zuerst vorgerechnete Beispiele, dann leichte Aufgaben. Unterthemen haben jetzt optional `erklaerung` (Schritte + vorgerechnete Beispiele mit Kommentar pro Zeile), sichtbar für Schüler oben bei den Aufgaben (Komponente `Erklaerung`, Beispiele aufklappbar, das erste offen).
+- Inhalte für alle 10 Kapitel der 3a in `src/content/unterstufe3-erklaerungen.ts`, dazu 19 neue leichte Einstiegsaufgaben (stehen vor den bisherigen).

@@ -1,11 +1,12 @@
-import type { Thema } from "./types";
+import type { Aufgabe, Thema } from "./types";
+import { ERKLAERUNGEN } from "./unterstufe3-erklaerungen";
 
 const R = String.raw;
 
 // 3. Klasse (Neda, Mirjeta): Stoff zur Schularbeit, aufgebaut nach den Stundenblättern
 // der Professorin (22.10.–19.11.): Rechnen in Q (Brüche), dann Vierecke, Flächen, Vielecke.
 // Niveau wie die späteren Schulaufgaben. IDs nie ändern, nur neue anhängen.
-export const unterstufe3: Thema = {
+const basis: Thema = {
   id: "unterstufe-3",
   name: "Brüche und Flächen",
   symbol: "½",
@@ -414,4 +415,74 @@ export const unterstufe3: Thema = {
       richtig: 126, loesung: R`\(12\cdot8+\tfrac{12\cdot5}{2}=96+30=126\) m²`, platz: "mittel",
     },
   ],
+};
+
+// Leichte Einstiegsaufgaben direkt nach den vorgerechneten Beispielen (Wunsch Niki 10.12.).
+const einstieg: Aufgabe[] = [
+  { id: "u3-0-05", unterthema: "u3-0", typ: "Zehntel und Hundertstel", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`Schreib als Bruch: a) \(0{,}3\)  b) \(0{,}07\)  c) \(0{,}9\)  d) \(0{,}01\)`,
+    loesung: R`a) \(\tfrac{3}{10}\)  b) \(\tfrac{7}{100}\)  c) \(\tfrac{9}{10}\)  d) \(\tfrac{1}{100}\)`, platz: "klein" },
+  { id: "u3-0-06", unterthema: "u3-0", typ: "Dezimalzahl als Bruch", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "ankreuzen", frage: R`Welcher Bruch ist gleich \(0{,}5\)?`,
+    optionen: [R`\(\tfrac{1}{2}\)`, R`\(\tfrac{1}{5}\)`, R`\(\tfrac{5}{1}\)`, R`\(\tfrac{2}{5}\)`], richtig: [0],
+    loesung: R`\(0{,}5=\tfrac{5}{10}=\tfrac12\)` },
+  { id: "u3-1-04", unterthema: "u3-1", typ: "Zeichen zusammenfassen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\tfrac{4}{9}+\left(-\tfrac{1}{9}\right)\)`,
+    loesung: R`\(=\tfrac49-\tfrac19=\tfrac39=\tfrac13\)`, platz: "klein" },
+  { id: "u3-1-05", unterthema: "u3-1", typ: "Zeichen zusammenfassen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\left(-\tfrac{2}{7}\right)-\left(-\tfrac{5}{7}\right)\)`,
+    loesung: R`\(=-\tfrac27+\tfrac57=\tfrac37\)`, platz: "klein" },
+  { id: "u3-2-06", unterthema: "u3-2", typ: "Ein Nenner passt in den anderen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\tfrac{1}{2}+\tfrac{1}{4}\)`,
+    loesung: R`\(=\tfrac24+\tfrac14=\tfrac34\)`, platz: "klein" },
+  { id: "u3-2-07", unterthema: "u3-2", typ: "Ein Nenner passt in den anderen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\tfrac{2}{3}-\tfrac{1}{6}\)`,
+    loesung: R`\(=\tfrac46-\tfrac16=\tfrac36=\tfrac12\)`, platz: "klein" },
+  { id: "u3-2-08", unterthema: "u3-2", typ: "kgV", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", label: "kgV =", frage: "Bestimme das kgV von 4 und 6.",
+    richtig: 12, loesung: "6 geht nicht durch 4, 12 schon: kgV = 12.", platz: "klein" },
+  { id: "u3-3-05", unterthema: "u3-3", typ: "Mal rechnen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\tfrac{1}{2}\cdot\tfrac{3}{5}\)`,
+    loesung: R`\(=\tfrac{1\cdot3}{2\cdot5}=\tfrac{3}{10}\)`, platz: "klein" },
+  { id: "u3-3-06", unterthema: "u3-3", typ: "Durch rechnen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\tfrac{1}{3}:\tfrac{1}{2}\)`,
+    loesung: R`\(=\tfrac13\cdot\tfrac21=\tfrac23\)`, platz: "klein" },
+  { id: "u3-4-04", unterthema: "u3-4", typ: "Doppelbruch", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\dfrac{\;\dfrac{1}{3}\;}{\;\dfrac{2}{3}\;}\)`,
+    loesung: R`\(=\tfrac13\cdot\tfrac32=\tfrac{3}{6}=\tfrac12\)`, platz: "klein" },
+  { id: "u3-4-05", unterthema: "u3-4", typ: "Doppelbruch mit ganzer Zahl", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(\dfrac{\;\dfrac{3}{5}\;}{\;3\;}\)`,
+    loesung: R`\(=\tfrac35\cdot\tfrac13=\tfrac{3}{15}=\tfrac15\)`, platz: "klein" },
+  { id: "u3-5-05", unterthema: "u3-5", typ: "Punkt vor Strich", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "aufdecken", frage: R`\(1-\tfrac{1}{2}\cdot\tfrac{1}{2}\)`,
+    loesung: R`\(=1-\tfrac14=\tfrac34\)`, platz: "klein" },
+  { id: "u3-5-06", unterthema: "u3-5", typ: "Klammer zuerst", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", frage: R`\(\left(\tfrac{1}{3}+\tfrac{2}{3}\right)\cdot5\)`,
+    richtig: 5, loesung: R`Klammer: \(\tfrac33=1\), dann \(1\cdot5=5\)`, platz: "klein" },
+  { id: "u3-6-04", unterthema: "u3-6", typ: "Viereck erkennen", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "ankreuzen", frage: "Welches Viereck hat genau ein Paar parallele Seiten?",
+    optionen: ["Trapez", "Rechteck", "Raute", "Quadrat"], richtig: [0],
+    loesung: "Das Trapez. Die anderen haben zwei Paar parallele Seiten." },
+  { id: "u3-7-06", unterthema: "u3-7", typ: "Fläche Rechteck", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", einheit: "cm²", frage: R`Rechteck mit \(a=7\) cm und \(b=3\) cm. Berechne den Flächeninhalt.`,
+    richtig: 21, loesung: R`\(A=7\cdot3=21\) cm²`, platz: "klein" },
+  { id: "u3-7-07", unterthema: "u3-7", typ: "Seite aus der Fläche", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", einheit: "cm", label: "b =", frage: R`Rechteck mit \(A=40\) cm² und \(a=8\) cm. Wie lang ist \(b\)?`,
+    richtig: 5, loesung: R`\(b=\tfrac{A}{a}=\tfrac{40}{8}=5\) cm`, platz: "klein" },
+  { id: "u3-8-04", unterthema: "u3-8", typ: "Kosten", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", einheit: "€", frage: "Ein Boden ist 4 m lang und 5 m breit. 1 m² Boden kostet 10 €. Was kostet der ganze Boden?",
+    richtig: 200, loesung: R`\(4\cdot5=20\) m², \(20\cdot10=200\) €`, platz: "klein" },
+  { id: "u3-8-05", unterthema: "u3-8", typ: "Prozent: teurer", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", einheit: "€", frage: "Ein Preis von 40 € wird um 10 % teurer. Wie hoch ist der neue Preis?",
+    richtig: 44, loesung: R`\(40\cdot1{,}1=44\) €`, platz: "klein" },
+  { id: "u3-9-04", unterthema: "u3-9", typ: "Winkelsumme", stufe: "Einstieg", quelle: "selbst gemacht",
+    art: "zahl", einheit: "°", frage: "Bestimme die Winkelsumme im Viereck.",
+    richtig: 360, loesung: R`\(4-2=2\) Dreiecke, \(2\cdot180^\circ=360^\circ\)`, platz: "klein" },
+];
+
+export const unterstufe3: Thema = {
+  ...basis,
+  unterthemen: basis.unterthemen.map((u) => ({ ...u, erklaerung: ERKLAERUNGEN[u.id] })),
+  // Einstieg zuerst, innerhalb einer Stufe die neuen leichten Aufgaben vor den alten
+  aufgaben: [...einstieg, ...basis.aufgaben],
 };
