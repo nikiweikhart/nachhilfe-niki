@@ -33,6 +33,12 @@ export type Aufgabe =
 
 export type LeitfadenPhase = { phase: string; punkte: MathText[] };
 
+/** Für Schüler sichtbar: So geht's, Schritt für Schritt, mit vorgerechneten Beispielen. */
+export type Erklaerung = {
+  schritte: MathText[];
+  beispiele: { aufgabe: MathText; weg: { r: MathText; w?: MathText }[] }[];
+};
+
 export type Unterthema = {
   id: string;
   name: string;
@@ -41,6 +47,7 @@ export type Unterthema = {
   bereit: boolean;
   leitfaden: LeitfadenPhase[];
   typischeFehler?: MathText;
+  erklaerung?: Erklaerung;
 };
 
 export type Thema = {

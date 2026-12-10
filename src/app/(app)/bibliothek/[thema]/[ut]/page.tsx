@@ -8,6 +8,7 @@ import { mathHtml } from "@/lib/math";
 import { AufgabenListe } from "@/components/AufgabenListe";
 import { Leitfaden } from "@/components/Klein";
 import { M } from "@/components/M";
+import { Erklaerung } from "@/components/Erklaerung";
 
 export default async function UnterthemaSeite({
   params,
@@ -64,6 +65,7 @@ export default async function UnterthemaSeite({
   return (
     <>
       {kopf}
+      {u.erklaerung && <Erklaerung e={u.erklaerung} />}
       <AufgabenListe
         key={schueler?.id ?? "keiner"}
         gruppen={gruppen}
