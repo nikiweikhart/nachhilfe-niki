@@ -64,6 +64,7 @@
 - Schülerin „Neda“ (3a) angelegt, Einladungslink an Niki. Hana hat sich (Stand 01.12.) noch nicht angemeldet.
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
 - 2026-12-01: Hana Stunde 8 „Volumen und Substitution“ eingetragen (nach Matura-Mix/Fahrplan-Stunde 7), gesperrt. Stunden 4–7 folgen nach Nachbesprechungen.
+- 2026-12-10: Hana Stunde 5 (Di 15.12.) „Weg, Geschwindigkeit, Beschleunigung mit GeoGebra“ eingetragen (`hana-5`, 14 Seiten: Spickblatt, 7 eigene Aufgaben in 4 Blöcken, Matura 1_1584, 1_524, 1_356, 1_892, 1_1462, Bonus 2_103, S. 13–14 Normalverteilung optional; 9 Lösungsseiten). Gesperrt, bis Niki freischaltet. PDFs in den Project Files `nachhilfe-hanna/stunde5/`.
 
 ## 2026-12-10: 3a eigenes Thema, Stunden für Gruppen
 - Fehler behoben: Neda und Mirjeta (3a) sahen Hanas Integral-Stoff. Themen haben jetzt `klassen` (Schulstufe); Schüler sehen nur Themen ihrer Stufe (aus `klasse`, z. B. „3a“ → 3, „8. Klasse“ → 8; ohne Zahl alle). Gilt für „Für dich“, Bibliothek (fremdes Thema → 404), Schülerseite und Übersicht bei Niki, Bibliothek-Link folgt dem gewählten Schüler.
