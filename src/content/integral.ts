@@ -10,6 +10,7 @@ export const integral: Thema = {
   name: "Integralrechnung",
   symbol: "∫",
   stufe: "8. Klasse",
+  klassen: [8],
   unterthemen: [
     {
       id: "int-0",

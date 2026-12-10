@@ -1,7 +1,7 @@
 // Inhalte liegen als Dateien im Repo (versioniert, Claude pflegt sie).
 // In der Datenbank steht nur, was Schüler und Niki damit tun (Stand, Pins, Notizen).
 
-export type Stufe = "Einstieg" | "Übung" | "Matura-Niveau";
+export type Stufe = "Einstieg" | "Übung" | "Schularbeit-Niveau" | "Matura-Niveau";
 export type Quelle =
   | "selbst gemacht"
   | "selbst gemacht im Matura-Stil"
@@ -48,6 +48,7 @@ export type Thema = {
   name: string;
   symbol: string;
   stufe: string; // z. B. „8. Klasse“
+  klassen: number[]; // für welche Schulstufen (aus der Klasse des Schülers, z. B. „3a“ → 3)
   unterthemen: Unterthema[];
   aufgaben: Aufgabe[];
 };

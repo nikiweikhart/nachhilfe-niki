@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { brauchtAdmin } from "@/lib/auth";
 import { pinsVon, schuelerListe, standVon } from "@/lib/db";
-import { THEMEN, aufgabe, unterthema, themaVonAufgabe } from "@/content";
+import { themenFuer, aufgabe, unterthema, themaVonAufgabe } from "@/content";
 import { LABEL } from "@/lib/fortschritt";
 import { UnterthemaListe } from "@/components/UnterthemaListe";
 
@@ -39,7 +39,7 @@ export default async function NikiStart() {
               </div>
               <Link href={`/niki/schueler/${s.id}`}>Öffnen ›</Link>
             </div>
-            {THEMEN.map((t) => <UnterthemaListe key={t.id} thema={t} stand={stand} nurBereit />)}
+            {themenFuer(s.klasse).map((t) => <UnterthemaListe key={t.id} thema={t} stand={stand} nurBereit />)}
             <div className="grid2">
               <div>
                 <h3>Hat offen</h3>
