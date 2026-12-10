@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { brauchtNutzer } from "@/lib/auth";
 import { freigabenVon, pinsVon, standVon } from "@/lib/db";
 import { stundenVon } from "@/content/stunden";
-import { THEMEN, aufgabe } from "@/content";
+import { themenFuer, aufgabe } from "@/content";
 import { karte } from "@/lib/karten";
 import { AufgabenListe } from "@/components/AufgabenListe";
 import { UnterthemaListe } from "@/components/UnterthemaListe";
@@ -44,7 +44,7 @@ export default async function Lernen() {
         </div>
       )}
       {karten.length > 0 && <AufgabenListe gruppen={[{ titel: "Angepinnt", karten }]} stand={stand} istNiki={false} />}
-      {THEMEN.map((t) => (
+      {themenFuer(ich.klasse).map((t) => (
         <div className="card" key={t.id}>
           <div className="row between">
             <h2>{t.symbol} {t.name}</h2>

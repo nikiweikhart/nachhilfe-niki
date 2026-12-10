@@ -4,7 +4,7 @@
 
 export type Stunde = {
   id: string;
-  schueler: string; // Vorname klein, z. B. „hana“
+  schueler: string[]; // Vornamen klein, z. B. ["hana"]; Gruppe: mehrere Namen
   nr: number;
   titel: string;
   datum?: string; // z. B. „26.11.“
@@ -19,17 +19,17 @@ const loesungen = (ordner: string, von: number, bis: number) => Array.from({ len
 
 export const STUNDEN: Stunde[] = [
   {
-    id: "hana-1", schueler: "hana", nr: 1, datum: "26.11.",
+    id: "hana-1", schueler: ["hana"], nr: 1, datum: "26.11.",
     titel: "Ableiten, Integrieren von Hand, bestimmtes Integral",
     seiten: seiten("hana-1", 1, 5), loesungen: loesungen("hana-1", 1, 5),
   },
   {
-    id: "hana-2", schueler: "hana", nr: 2, datum: "30.11.",
+    id: "hana-2", schueler: ["hana"], nr: 2, datum: "30.11.",
     titel: "Integrationsregeln, Fläche oder Integral",
     seiten: seiten("hana-2", 1, 14), loesungen: loesungen("hana-2", 1, 35),
   },
   {
-    id: "hana-3", schueler: "hana", nr: 3, datum: "03.12.",
+    id: "hana-3", schueler: ["hana"], nr: 3, datum: "03.12.",
     titel: "GeoGebra, Mappe ab Aufgabe 14, Matura Flächeninhalt",
     // GeoGebra-Spickblatt, Stunde-2-Mappe (Aufgaben 13–22), 6 Matura-Aufgaben Flächeninhalt (1_525, 1_380, 1_751, 1_703, 1_1285, Bonus 1_1309)
     seiten: [...seiten("hana-3", 1, 1), ...seiten("hana-2", 9, 12), ...seiten("hana-3", 2, 7)],
@@ -38,7 +38,7 @@ export const STUNDEN: Stunde[] = [
     start: { seite: 1, hinweis: "Zuerst GeoGebra-Spickblatt, dann Mappe ab Aufgabe 14 (nächste Seite), danach Matura" },
   },
   {
-    id: "hana-8", schueler: "hana", nr: 8,
+    id: "hana-8", schueler: ["hana"], nr: 8,
     titel: "Volumen (Drehkörper, Querschnitte) und Substitution",
     // nach dem Matura-Mix (Fahrplan Stunde 7). Lösungen ohne Nikis Erklärseiten (nur im Chat).
     seiten: seiten("hana-8", 1, 5), loesungen: loesungen("hana-8", 1, 5),
@@ -47,4 +47,4 @@ export const STUNDEN: Stunde[] = [
 
 const STUNDE = new Map(STUNDEN.map((s) => [s.id, s]));
 export const stunde = (id: string) => STUNDE.get(id);
-export const stundenVon = (name: string) => STUNDEN.filter((s) => s.schueler === name.trim().toLowerCase()).sort((a, b) => a.nr - b.nr);
+export const stundenVon = (name: string) => STUNDEN.filter((s) => s.schueler.includes(name.trim().toLowerCase())).sort((a, b) => a.nr - b.nr);

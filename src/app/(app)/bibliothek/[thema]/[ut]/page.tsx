@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { STUFEN, thema as findeThema } from "@/content";
+import { STUFEN, thema as findeThema, themenFuer } from "@/content";
 import { kontext } from "@/lib/kontext";
 import { hakenVon, standVon } from "@/lib/db";
 import { karte } from "@/lib/karten";
@@ -23,6 +23,7 @@ export default async function UnterthemaSeite({
   if (!t || !u || !u.bereit) notFound();
 
   const { istNiki, schueler } = await kontext();
+  if (!istNiki && !themenFuer(schueler?.klasse).some((x) => x.id === t.id)) notFound();
   const tab = istNiki && ansicht !== "aufgaben" ? "leitfaden" : "aufgaben";
   const basis = `/bibliothek/${t.id}/${u.id}`;
 

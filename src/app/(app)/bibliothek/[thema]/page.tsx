@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { thema as findeThema } from "@/content";
+import { thema as findeThema, themenFuer } from "@/content";
 import { kontext } from "@/lib/kontext";
 import { standVon } from "@/lib/db";
 import { UnterthemaListe } from "@/components/UnterthemaListe";
@@ -9,6 +9,7 @@ export default async function ThemaSeite({ params }: { params: Promise<{ thema: 
   const t = findeThema(id);
   if (!t) notFound();
   const { istNiki, schueler } = await kontext();
+  if (!istNiki && !themenFuer(schueler?.klasse).some((x) => x.id === t.id)) notFound();
   const stand = schueler ? await standVon(schueler.id) : {};
   return (
     <>
