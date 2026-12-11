@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { brauchtAdmin, fuerId } from "@/lib/auth";
 import { freigabenVon, notizVon, nutzerById, pinsVon, standVon } from "@/lib/db";
 import { stundenVon } from "@/content/stunden";
-import { THEMEN, aufgabe } from "@/content";
+import { themenFuer, aufgabe } from "@/content";
 import { LABEL } from "@/lib/fortschritt";
 import { UnterthemaListe } from "@/components/UnterthemaListe";
 import { Kopieren, NotizFeld, WaehleBeimOeffnen } from "@/components/Klein";
@@ -59,7 +59,7 @@ export default async function SchuelerDetail({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      {THEMEN.map((t) => (
+      {themenFuer(s.klasse).map((t) => (
         <div className="card" key={t.id}>
           <h2>{t.symbol} {t.name}</h2>
           <UnterthemaListe thema={t} stand={stand} />

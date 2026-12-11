@@ -1,7 +1,7 @@
 // Inhalte liegen als Dateien im Repo (versioniert, Claude pflegt sie).
 // In der Datenbank steht nur, was Schüler und Niki damit tun (Stand, Pins, Notizen).
 
-export type Stufe = "Einstieg" | "Übung" | "Matura-Niveau";
+export type Stufe = "Einstieg" | "Übung" | "Schularbeit-Niveau" | "Matura-Niveau";
 export type Quelle =
   | "selbst gemacht"
   | "selbst gemacht im Matura-Stil"
@@ -33,6 +33,12 @@ export type Aufgabe =
 
 export type LeitfadenPhase = { phase: string; punkte: MathText[] };
 
+/** Für Schüler sichtbar: So geht's, Schritt für Schritt, mit vorgerechneten Beispielen. */
+export type Erklaerung = {
+  schritte: MathText[];
+  beispiele: { aufgabe: MathText; weg: { r: MathText; w?: MathText }[] }[];
+};
+
 export type Unterthema = {
   id: string;
   name: string;
@@ -41,6 +47,7 @@ export type Unterthema = {
   bereit: boolean;
   leitfaden: LeitfadenPhase[];
   typischeFehler?: MathText;
+  erklaerung?: Erklaerung;
 };
 
 export type Thema = {
@@ -48,6 +55,7 @@ export type Thema = {
   name: string;
   symbol: string;
   stufe: string; // z. B. „8. Klasse“
+  klassen: number[]; // für welche Schulstufen (aus der Klasse des Schülers, z. B. „3a“ → 3)
   unterthemen: Unterthema[];
   aufgaben: Aufgabe[];
 };

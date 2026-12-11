@@ -13,18 +13,21 @@ export default async function StundeSeite({ params }: { params: Promise<{ id: st
   const istNiki = ich.rolle === "admin";
 
   let loesungen = s.loesungen;
-  let schueler: { id: string; name: string; stufe: number } | null = null;
+  const schuelerListe: { id: string; name: string; stufe: number }[] = [];
   if (istNiki) {
-    const n = await nutzerByName(s.schueler);
-    if (n && n.rolle === "schueler") {
+    for (const name of s.schueler) {
+      const n = await nutzerByName(name);
+      if (!n || n.rolle !== "schueler") continue;
       const f = (await freigabenVon(n.id))[s.id];
-      schueler = { id: n.id, name: n.name, stufe: f ? (f.loesungen ? 2 : 1) : 0 };
+      schuelerListe.push({ id: n.id, name: n.name, stufe: f ? (f.loesungen ? 2 : 1) : 0 });
     }
   } else {
     const f = (await freigabenVon(ich.id))[s.id];
-    if (s.schueler !== ich.name.trim().toLowerCase() || !f) notFound();
+    if (!s.schueler.includes(ich.name.trim().toLowerCase()) || !f) notFound();
     if (!f.loesungen) loesungen = [];
   }
+
+  const schueler = schuelerListe.length === 1 ? schuelerListe[0] : null;
 
   return (
     <>
@@ -33,11 +36,16 @@ export default async function StundeSeite({ params }: { params: Promise<{ id: st
         <h1>Stunde {s.nr}{s.datum ? ` · ${s.datum}` : ""}</h1>
         <p className="sub">{s.titel}</p>
       </div>
-      {istNiki && schueler && (
+      {istNiki && schuelerListe.length > 0 && (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-          <h2>Für {schueler.name} freischalten</h2>
-          <FreigabeWahl schuelerId={schueler.id} stundeId={s.id} stufe={schueler.stufe} />
-          <p className="note">Gesperrt: nur du siehst die Stunde. Aufgaben: {schueler.name} sieht die Blätter. Mit Lösungen: dazu auch die Lösungen.</p>
+          <h2>Für {schuelerListe.map((x) => x.name).join(" und ")} freischalten</h2>
+          {schuelerListe.map((x) => (
+            <div key={x.id} style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              {schuelerListe.length > 1 && <span className="note">{x.name}</span>}
+              <FreigabeWahl schuelerId={x.id} stundeId={s.id} stufe={x.stufe} />
+            </div>
+          ))}
+          <p className="note">Gesperrt: nur du siehst die Stunde. Aufgaben: sieht die Blätter. Mit Lösungen: dazu auch die Lösungen.</p>
         </div>
       )}
       <StundenAnzeige seiten={s.seiten} loesungen={loesungen} start={(s.start?.seite ?? 1) - 1} hinweis={s.start?.hinweis} />

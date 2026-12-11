@@ -65,4 +65,14 @@
 - Tests: `npm test` prüft Stunden (IDs, Bilder, Namen), E2E prüft Freischalten und Bildrechte.
 - 2026-12-01: Hana Stunde 8 „Volumen und Substitution“ eingetragen (nach Matura-Mix/Fahrplan-Stunde 7), gesperrt. Stunden 4–7 folgen nach Nachbesprechungen.
 - 2026-12-10: Hana Stunde 5 (Di 15.12.) „Weg, Geschwindigkeit, Beschleunigung mit GeoGebra“ eingetragen (`hana-5`, 14 Seiten: Spickblatt, 7 eigene Aufgaben in 4 Blöcken, Matura 1_1584, 1_524, 1_356, 1_892, 1_1462, Bonus 2_103, S. 13–14 Normalverteilung optional; 9 Lösungsseiten). Gesperrt, bis Niki freischaltet. PDFs in den Project Files `nachhilfe-hanna/stunde5/`.
+
+## 2026-12-10: 3a eigenes Thema, Stunden für Gruppen
+- Fehler behoben: Neda und Mirjeta (3a) sahen Hanas Integral-Stoff. Themen haben jetzt `klassen` (Schulstufe); Schüler sehen nur Themen ihrer Stufe (aus `klasse`, z. B. „3a“ → 3, „8. Klasse“ → 8; ohne Zahl alle). Gilt für „Für dich“, Bibliothek (fremdes Thema → 404), Schülerseite und Übersicht bei Niki, Bibliothek-Link folgt dem gewählten Schüler.
+- Neues Thema `unterstufe-3` „Brüche und Flächen“ (`src/content/unterstufe3.ts`), 10 Kapitel nach den Stundenblättern der Professorin: Dezimalzahl/Bruch, Vorzeichen, Plus/Minus (gemischte Zahlen, kgV mit Primfaktoren), Mal/Durch, Doppelbrüche, Vorrangregeln, Vierecke, Flächenformeln/Umformen, Sachaufgaben mit Prozent, Vielecke. 35 Aufgaben, neue Stufe „Schularbeit-Niveau“.
+- Stunden können mehreren Schülern gehören (`schueler: string[]`), Freischalten pro Schüler auf der Stundenseite.
+- Eingetragen: 3a Stunde 2 (16.12.: Merkblatt Bruchrechnen + Arbeitsblatt Dezimalzahl/Brüche, 8 Blöcke) und Stunde 3 (Figuren und Flächen, ohne Datum). Beide gesperrt. PDFs in den Project Files `nachhilfe-3a/s3-*`, `s4-*`, Quellen im Second Brain `Claude outputs/nachhilfe/3a-s3-dezimal-brueche/`, `3a-s4-figuren/` (Generator mit `BLATT_STIL=schlicht`).
+
+## 2026-12-10: „So geht's“ für die 3a
+- Wunsch Niki: Erklärungen ganz einfach, Schritt für Schritt, zuerst vorgerechnete Beispiele, dann leichte Aufgaben. Unterthemen haben jetzt optional `erklaerung` (Schritte + vorgerechnete Beispiele mit Kommentar pro Zeile), sichtbar für Schüler oben bei den Aufgaben (Komponente `Erklaerung`, Beispiele aufklappbar, das erste offen).
+- Inhalte für alle 10 Kapitel der 3a in `src/content/unterstufe3-erklaerungen.ts`, dazu 19 neue leichte Einstiegsaufgaben (stehen vor den bisherigen).
 - 2026-12-11: Stoffblatt Schularbeit Fr 18.12. da (Differentialrechnung + Kurvendiskussion + Integral, keine Wirtschaft, nichts mit L, keine Normalverteilung). `hana-5` ohne Normalverteilung (12 Seiten, 8 Lösungen). Neu `hana-6` „Monotonie, Extremstellen, Krümmung, Wende- und Sattelstellen“ (9 Seiten: Spickblatt, Aufgaben 8–14, Matura 1_455, 1_406, 1_1780, 1_1260, 1_1559; 6 Lösungsseiten), gesperrt.

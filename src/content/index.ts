@@ -1,7 +1,22 @@
 import type { Aufgabe, Thema, Unterthema } from "./types";
 import { integral } from "./integral";
+import { unterstufe3 } from "./unterstufe3";
 
-export const THEMEN: Thema[] = [integral];
+export const THEMEN: Thema[] = [integral, unterstufe3];
+
+/** Schulstufe aus der Klasse („3a“ → 3, „8. Klasse“ → 8), sonst null. */
+export function schulstufe(klasse: string | null | undefined): number | null {
+  const m = klasse?.match(/\d+/);
+  return m ? Number(m[0]) : null;
+}
+
+/** Themen für einen Schüler: nur die seiner Schulstufe. Ohne erkennbare Klasse alle. */
+export function themenFuer(klasse: string | null | undefined): Thema[] {
+  const st = schulstufe(klasse);
+  if (st === null) return THEMEN;
+  const t = THEMEN.filter((x) => x.klassen.includes(st));
+  return t.length ? t : THEMEN;
+}
 
 export const ALLE_AUFGABEN: Aufgabe[] = THEMEN.flatMap((t) => t.aufgaben);
 
@@ -30,4 +45,4 @@ export function themaVonAufgabe(id: string): Thema | undefined {
   return THEMA_VON.get(id);
 }
 
-export const STUFEN = ["Einstieg", "Übung", "Matura-Niveau"] as const;
+export const STUFEN = ["Einstieg", "Übung", "Schularbeit-Niveau", "Matura-Niveau"] as const;
