@@ -40,11 +40,19 @@ export const STUNDEN: Stunde[] = [
   {
     id: "hana-5", schueler: "hana", nr: 5, datum: "15.12.",
     titel: "Weg, Geschwindigkeit, Beschleunigung mit GeoGebra",
-    // Spickblatt, 7 eigene Aufgaben in 4 Blöcken, Matura 1_1584, 1_524, 1_356, 1_892, 1_1462, Bonus 2_103; S. 13–14 Normalverteilung (optional)
-    seiten: seiten("hana-5", 1, 14),
-    // eigene Lösungen + Normalverteilung (S. 1–2), dann Original-Lösungen der Matura-Aufgaben (Leitfaden nur im Chat für Niki)
-    loesungen: loesungen("hana-5", 1, 9),
-    start: { seite: 1, hinweis: "Zuerst das Spickblatt, dann Block 1–4, danach Matura. Normalverteilung ganz hinten, nur falls sie zur Schularbeit kommt" },
+    // Spickblatt, 7 eigene Aufgaben in 4 Blöcken, Matura 1_1584, 1_524, 1_356, 1_892, 1_1462, Bonus 2_103 (Normalverteilung raus: nicht auf der Schularbeit)
+    seiten: seiten("hana-5", 1, 12),
+    // eigene Lösungen (S. 1), dann Original-Lösungen der Matura-Aufgaben (Leitfaden nur im Chat für Niki)
+    loesungen: loesungen("hana-5", 1, 8),
+    start: { seite: 1, hinweis: "Zuerst das Spickblatt, dann Block 1–4, danach Matura" },
+  },
+  {
+    id: "hana-6", schueler: "hana", nr: 6, datum: "15./17.12.",
+    titel: "Monotonie, Extremstellen, Krümmung, Wende- und Sattelstellen",
+    // Spickblatt, eigene Aufgaben 8–14 in 4 Blöcken, Matura 1_455, 1_406, 1_1780, 1_1260, 1_1559 (Schularbeit Fr 18.12.)
+    seiten: seiten("hana-6", 1, 9),
+    loesungen: loesungen("hana-6", 1, 6),
+    start: { seite: 1, hinweis: "Zuerst das Spickblatt, dann Aufgabe 8–14, danach Matura" },
   },
   {
     id: "hana-8", schueler: "hana", nr: 8,
