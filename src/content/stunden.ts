@@ -47,7 +47,7 @@ export const STUNDEN: Stunde[] = [
     start: { seite: 1, hinweis: "Zuerst das Spickblatt, dann Block 1–4, danach Matura" },
   },
   {
-    id: "hana-6", schueler: "hana", nr: 6, datum: "15./17.12.",
+    id: "hana-6", schueler: ["hana"], nr: 6, datum: "15./17.12.",
     titel: "Monotonie, Extremstellen, Krümmung, Wende- und Sattelstellen",
     // Spickblatt, eigene Aufgaben 8–14 in 4 Blöcken, Matura 1_455, 1_406, 1_1780, 1_1260, 1_1559 (Schularbeit Fr 18.12.)
     seiten: seiten("hana-6", 1, 9),
