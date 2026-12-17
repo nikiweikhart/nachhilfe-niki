@@ -11,6 +11,7 @@ export type Stunde = {
   seiten: string[];
   loesungen: string[];
   start?: { seite: number; hinweis: string }; // Seite (ab 1), bei der die Ansicht aufgeht
+  app?: "drehkoerper"; // interaktive Ansicht unter den Blättern
 };
 
 const nn = (i: number) => String(i).padStart(2, "0");
@@ -53,6 +54,14 @@ export const STUNDEN: Stunde[] = [
     seiten: seiten("hana-6", 1, 9),
     loesungen: loesungen("hana-6", 1, 6),
     start: { seite: 1, hinweis: "Zuerst das Spickblatt, dann Aufgabe 8–14, danach Matura" },
+  },
+  {
+    id: "hana-7", schueler: ["hana"], nr: 7, datum: "17.12.",
+    titel: "Drehkörper: Volumen sehen, mit GeoGebra rechnen, Sachaufgaben",
+    // Spickblatt, Block 1–3 (x-Achse, y-Achse, 2 Kurven/Parameter), Block 4 Sachaufgaben (Glas, Sektglas, Salatschüssel, Eistüte, Fass). Drehkörper-App darunter.
+    seiten: seiten("hana-7", 1, 6), loesungen: loesungen("hana-7", 1, 2),
+    start: { seite: 1, hinweis: "Zuerst das Spickblatt, dabei unten die Drehkörper-App ausprobieren" },
+    app: "drehkoerper",
   },
   {
     id: "hana-8", schueler: ["hana"], nr: 8,

@@ -194,3 +194,15 @@ textarea.notiz { min-height: 90px; resize: vertical; }
 .erkl-zeile { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .erkl-r { font-size: 17px; }
 .erkl-w { color: var(--muted); font-size: 14px; }
+
+/* Drehkörper-Ansicht */
+.dk { display: flex; flex-direction: column; gap: 10px; }
+.dk-wahl { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.dk-bild { width: 100%; height: min(62vw, 420px); min-height: 260px; border-radius: 12px; background: var(--bg); touch-action: none; cursor: grab; }
+.dk-regler { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 16px; }
+.dk-regler label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--muted); }
+.dk-regler b { color: var(--fg); }
+.dk-regler input { width: 100%; accent-color: var(--accent); }
+.dk-formel { display: flex; flex-direction: column; gap: 4px; font-size: 16px; }

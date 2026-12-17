@@ -4,6 +4,7 @@ import { brauchtNutzer } from "@/lib/auth";
 import { freigabenVon, nutzerByName } from "@/lib/db";
 import { stunde } from "@/content/stunden";
 import { FreigabeWahl, StundenAnzeige } from "@/components/Stunde";
+import { Drehkoerper } from "@/components/Drehkoerper";
 
 export default async function StundeSeite({ params }: { params: Promise<{ id: string }> }) {
   const ich = await brauchtNutzer();
@@ -50,6 +51,7 @@ export default async function StundeSeite({ params }: { params: Promise<{ id: st
       )}
       <StundenAnzeige seiten={s.seiten} loesungen={loesungen} start={(s.start?.seite ?? 1) - 1} hinweis={s.start?.hinweis} />
       <p className="note">Blättern: auf die rechte oder linke Hälfte des Blatts tippen oder mit den Pfeiltasten.{loesungen.length ? " Taste L wechselt zu den Lösungen." : ""}</p>
+      {s.app === "drehkoerper" && <Drehkoerper />}
     </>
   );
 }
